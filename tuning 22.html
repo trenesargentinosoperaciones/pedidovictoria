@@ -271,6 +271,21 @@
         <div class="menu-siemens-header">MANIOBRA S45C</div>
         <div class="menu-siemens-item" onclick="accionSiemensEstablecerRutaS45C_FS45c2()">FS45c2 - h/ s40a</div>
     </div>
+
+<div id="menuOpcionesRuta152C" class="menu-siemens" style="display:none; width: 210px; z-index: 10005;">
+
+<div class="menu-siemens-header">MANIOBRA S152C</div>
+<div class="menu-siemens-item" onclick="accionSiemensEstablecerRutaS141A_FS40a3()">FS154A - h/ sX-VIC</div>
+<div class="menu-siemens-item" onclick="accionSiemensEstablecerRutaS141A_FS40a3()">FS154A - h/ s156a</div>
+</div>
+
+<div id="menuOpcionesRuta152B" class="menu-siemens" style="display:none; width: 210px; z-index: 10005;">
+
+<div class="menu-siemens-header">MANIOBRA S152B</div>
+<div class="menu-siemens-item" onclick="accionSiemensEstablecerRutaS141A_FS40a3()">FS154A - h/ sX-VIC</div>
+<div class="menu-siemens-item" onclick="accionSiemensEstablecerRutaS141A_FS40a3()">FS154B - h/ s156a</div>
+</div>
+
     
 
      
@@ -608,39 +623,35 @@
     <div id="sZ-VIC_base" class="senal-unificada f-rojo sentido-izq nombre-s-abajo" style="top: 985px; left: 7910px;" onclick="abrirMenuSenalDirecto(event, 'Z-VIC', 'sZ-VIC')"><div class="s-nombre-real">Z-VIC</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="circulo-led"></div></div></div>
     
   <div id="s45b_base" class="senal-unificada f-rojo nombre-s-abajo enana" style="top: 865px; left: 6985px;" onclick="abrirMenuSenalDirecto(event, '45B', 's45b')"><div class="s-nombre-real">45B</div><div class="s-grafico-real" style="transform: scaleX(-1); display: flex; justify-content: center;"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
+
     <div id="s40a_base" class="senal-unificada f-rojo enana" style="top: 915px; left: 6440px;" onclick="abrirMenuSenalDirecto(event, '40A', 's40a')"><div class="s-nombre-real">40A</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
+
     <div id="s47a_base" class="senal-unificada f-rojo enana" style="top: 865px; left: 7212px;" onclick="abrirMenuSenalDirecto(event, '47A', 's47a')"><div class="s-nombre-real">47A</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
+
     <div id="s142a_base" class="senal-unificada f-rojo nombre-s-abajo enana" style="top: 715px; left: 7770px;" onclick="abrirMenuSenalDirecto(event, '142A', 's142a')"><div class="s-nombre-real">142A</div><div class="s-grafico-real" style="transform: scaleX(-1); display: flex; justify-content: center;"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
 
    <div id="s44a_base" class="senal-unificada f-rojo enana" style="top: 915px; left: 7212px;" onclick="abrirMenuSenalDirecto(event, '44A', 's44a')"><div class="s-nombre-real">44A</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
 
- 
-
-<div id="s149a_base" class="senal-unificada f-rojo nombre-s-abajo enana"  style="top: 865px; left: 7830px;" onclick="abrirMenuSenalDirecto(event, '149A', 's149a')"><div class="s-nombre-real">149A</div><div class="s-grafico-real" style="transform: scaleX(-1); display: flex; justify-content: center;"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
-
-
-
-
-    <div id="s51a_base" class="senal-unificada f-rojo nombre-s-abajo enana" style="top: 265px; left: 7595px;"><div class="s-nombre-real">51A</div><div class="s-grafico-real" style="transform: scaleX(-1); display: flex; justify-content: center;"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
+ <div id="s51a_base" class="senal-unificada f-rojo nombre-s-abajo enana" style="top: 265px; left: 7595px;"onclick="abrirMenuSenalDirecto(event, '51A', 's51a')"><div class="s-nombre-real">51A</div><div class="s-grafico-real" style="transform: scaleX(-1); display: flex; justify-content: center;"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
    
 <div id="s147a_base" class="senal-unificada f-rojo nombre-s-abajo enana" style="top: 665px; left: 7770px;" onclick="abrirMenuSenalDirecto(event, '147A', 's147a')"><div class="s-nombre-real">147A</div><div class="s-grafico-real" style="transform: scaleX(-1); display: flex; justify-content: center;"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
 
+<div id="s143c_base" class="senal-unificada f-rojo enana" style="top: 715px; left: 7240px;" onclick="abrirMenuSenalDirecto(event, '143C', 's143c')"><div class="s-nombre-real">143C</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
 
+    <div id="s151a_base" class="senal-unificada f-rojo enana" style="top: 115px; left: 7575px;"onclick="abrirMenuSenalDirecto(event, '151A', 's151a')"><div class="s-nombre-real">151A</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
 
-
-
-   <div id="s143c_base" class="senal-unificada f-rojo enana" style="top: 715px; left: 7240px;" onclick="abrirMenuSenalDirecto(event, '143C', 's143c')"><div class="s-nombre-real">143C</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
-
-    <div id="s151a_base" class="senal-unificada f-rojo enana" style="top: 115px; left: 7575px;"><div class="s-nombre-real">151A</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
     <div id="s45c_base" class="senal-unificada f-rojo nombre-s-abajo enana" style="top: 265px; left: 7035px;" onclick="abrirMenuSenalDirecto(event, '45C', 's45c')"><div class="s-nombre-real">45C</div><div class="s-grafico-real" style="transform: scaleX(-1); display: flex; justify-content: center;"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
-    <div id="s150a_base" class="senal-unificada f-rojo nombre-s-abajo enana" style="top: 465px; left: 7375px;"><div class="s-nombre-real">150A</div><div class="s-grafico-real" style="transform: scaleX(-1); display: flex; justify-content: center;"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
-    <div id="s152b_base" class="senal-unificada f-rojo enana" style="top: 415px; left: 7655px;"><div class="s-nombre-real">152B</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
 
-     <div id="s53b_base" class="senal-unificada f-rojo enana" style="top: 265px; left: 7725px;"><div class="s-nombre-real">53B</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
+    <div id="s150a_base" class="senal-unificada f-rojo nombre-s-abajo enana" style="top: 465px; left: 7375px;"onclick="abrirMenuSenalDirecto(event, '150A', 's150a')"><div class="s-nombre-real">150A</div><div class="s-grafico-real" style="transform: scaleX(-1); display: flex; justify-content: center;"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
+
+    <div id="s152b_base" class="senal-unificada f-rojo enana" style="top: 415px; left: 7655px;"onclick="abrirMenuSenalDirecto(event, '152B', 's152b')"><div class="s-nombre-real">152B</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
+
+     <div id="s53b_base" class="senal-unificada f-rojo enana" style="top: 265px; left: 7725px;"onclick="abrirMenuSenalDirecto(event, '53B', 's53b')"><div class="s-nombre-real">53B</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
 
 
-    <div id="s152c_base" class="senal-unificada f-rojo enana" style="top: 490px; left: 7670px; transform: rotate(-45deg);"><div class="s-nombre-real">152C</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
-    <div id="s50a_base" class="senal-unificada f-rojo enana" style="top: 315px; left: 7220px;"><div class="s-nombre-real">50A</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
+    <div id="s152c_base" class="senal-unificada f-rojo enana" style="top: 490px; left: 7670px; transform: rotate(-45deg);"onclick="abrirMenuSenalDirecto(event, '152C', 's152c')"><div class="s-nombre-real">152C</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
+
+    <div id="s50a_base" class="senal-unificada f-rojo enana" style="top: 315px; left: 7220px;"onclick="abrirMenuSenalDirecto(event, '50A', 's50a')"><div class="s-nombre-real">50A</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
 
  <div id="s141a_base" class="senal-unificada f-rojo nombre-s-abajo enana" style="top: 530px; left: 6730px; transform: rotate(-90deg);" onclick="abrirMenuSenalDirecto(event, '141A', 's141a')">
     <div class="s-nombre-real">141A</div>
@@ -660,8 +671,9 @@
 
 
 
-    <div id="s141c_base" class="senal-unificada f-rojo enana" style="top: 715px; left: 6620px;"><div class="s-nombre-real">141C</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
-    <div id="s156a_base" class="senal-unificada f-rojo nombre-s-abajo enana" style="top: 465px; left: 8225px;"><div class="s-nombre-real">156A</div><div class="s-grafico-real" style="transform: scaleX(-1); display: flex; justify-content: center;"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
+    <div id="s141c_base" class="senal-unificada f-rojo enana" style="top: 715px; left: 6620px;"onclick="abrirMenuSenalDirecto(event, '141C', 's141c')"><div class="s-nombre-real">141C</div><div class="s-grafico-real"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
+
+    <div id="s156a_base" class="senal-unificada f-rojo nombre-s-abajo enana" style="top: 465px; left: 8225px;"onclick="abrirMenuSenalDirecto(event, '156A', 's156a')"><div class="s-nombre-real">156A</div><div class="s-grafico-real" style="transform: scaleX(-1); display: flex; justify-content: center;"><div class="t-girada">T</div><div class="curva-led"></div></div></div>
 
     <div class="nombre-cambio" style="top: 970px; left: 6480px;" onclick="abrirMenuAgujaDirecto(event, 'W40', 'W4041')">w40</div>
     <div style="position: absolute; top: 948px; left: 6467px; text-align: center;"><div id="EW40" class="led-enclav enclav-cambio" onclick="abrirMenuAgujaDirecto(event, 'W40', 'W4041')"></div></div>
@@ -897,7 +909,49 @@
         ],
         's141a': [
             { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 }
+        ],
+        // En MAPA_RUTAS_MANIOBRAS:
+        's152b': [
+           { idItin: 'FS154A', texto: 'FS154A - h/ sX-VIC', accion: accionSiemensEstablecerRutaS152B_FS154A },
+           { idItin: 'FS154B', texto: 'FS154B - h/ s156a',  accion: accionSiemensEstablecerRutaS152B_FS154B }
+        ],
+
+          's152c':  [
+           { idItin: 'FS154A', texto: 'FS154A - h/ sX-VIC', accion: accionSiemensEstablecerRutaS152C_FS154A },
+           { idItin: 'FS154B', texto: 'FS154B - h/ s156a',  accion: accionSiemensEstablecerRutaS152C_FS154B }
+        ],
+
+         's156a': [
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 },
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 }
+        ],
+         's53b': [
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 },
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 }
+        ],
+         's51a': [
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 },
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 }
+        ],
+         's151a': [
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 },
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 }
+        ],
+        's50a': [
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 },
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 }
+        ],
+        's150a': [
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 },
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 }
         ]
+
+
+
+
+
+
+
     };
 
     const MAPA_BORRADOS_MANIOBRAS = { 
@@ -934,7 +988,9 @@
         's45c':   ["EW40", "EW41", "EW43", "EW141", "EW45", "EW45a"],
         's45b':   ["EW40", "EW41", "EW43", "EW141", "EW45", "EW45a"],
         's141a':  ["EW40", "EW41", "EW43", "EW141", "EW45", "EW45a"],
-        's44a':   ["EW44", "EW49x", "EW46", "EW49", "EW140", "EW145", "EW147", "EW142"]   
+        's44a':   ["EW44", "EW49x", "EW46", "EW49", "EW140", "EW145", "EW147", "EW142"],
+        's152b':  ["EW152", "EW154", "EW54", "EW156", "EW56a", "EW55", "EW56b"], 
+        's152c':  ["EW152", "EW154", "EW54", "EW156", "EW56a", "EW55", "EW56b"]  
     };
 
     const CIRCUITOS_ASOCIADOS_SEÑAL = {
@@ -958,7 +1014,11 @@
         's40a':   ['w40pm', 'w41pm', 'w43pm', 'w141pm', 'w45pm', 'w45apm', 'cz-vic', 'ca1-vic', 'ca3-vic', 'ca5-vic'],
         's45c':   ['w40pm', 'w41pm', 'w43pm', 'w141pm', 'w45pm', 'w45apm', 'cy-vic'],
         's45b':   ['w40pm', 'w41pm', 'w43pm', 'w141pm', 'w45pm', 'w45apm', 'ca1-vic', 'cy-vic'],
-        's141a':  ['w40pm', 'w41pm', 'w43pm', 'w141pm', 'cy-vic']
+        's141a':  ['w40pm', 'w41pm', 'w43pm', 'w141pm', 'cy-vic'],
+        's152b':  ['w152pm', 'w154pm', 'w54pm', 'w156pm', 'w56apm','w56bpm','w55pm','cx-vic'],
+        's152c':  ['w152pm', 'w154pm', 'w54pm', 'w156pm', 'w56apm','w56bpm','w55pm','cx-vic']
+
+
     };
 
     function procesarCambioGeneral(id, conf, pos, estadoVia, averia, tic) {
@@ -1861,6 +1921,306 @@
         });
         cerrarMenusSiemens();
     }
+
+
+
+ // FS154A: desde s152b hasta sX-VIC
+
+
+
+    function accionSiemensEstablecerRutaS152B_FS154A() {
+        db.ref('cabinas/victoria/trafico/CDV2').once('value').then(snapshot => {
+            if (snapshot.val() === 1 || snapshot.val() === true) {
+                alert("Acción denegada: Circulación Directa activa.");
+                return;
+            }
+
+            var cambiosRequeridos = { "W152": "1", "W15454": "0", "W56b55": "1", "W15656a": "1" };
+
+            db.ref('cabinas/victoria/cambios/').once('value').then(cambiosSnap => {
+                var cambiosActuales = cambiosSnap.val() || {};
+                var necesitaMover = false;
+                var comandosAgujas = {}, averiasActivadas = {};
+
+                Object.keys(cambiosRequeridos).forEach(grupo => {
+                    comandosAgujas[grupo] = cambiosRequeridos[grupo];
+                    if (String(cambiosActuales[grupo] || "1") !== String(cambiosRequeridos[grupo])) {
+                        necesitaMover = true;
+                        var mapaAv = {
+                            "W152": "AW152",
+                            "W15454": "AW15454",
+                            "W56b55": "AW56b55",
+                            "W15656a": "AW15656a"
+                        };
+                        if (mapaAv[grupo]) averiasActivadas[mapaAv[grupo]] = 1;
+                    }
+                });
+
+                var ejecutarEstablecimiento = () => {
+                    db.ref('cabinas/victoria/vias/cx-vic').once('value').then(cwSnap => {
+                        var valorCwActual = Number(cwSnap.val());
+                        var cwLibre = (valorCwActual === 0 || valorCwActual === 2 || valorCwActual === 5);
+                        var colorCw = cwLibre ? 5 : 1;
+
+                        var enclavamientosUpdate = {
+                            "EW152": 1, "EW154": 1, "EW54": 1,
+                            "EW56b": 1, "EW55": 1, "EW156": 1, "EW56a": 1,
+                            "ES152B": 1
+                        };
+
+                        var circuitosUpdate = {
+                            'w152pm': 4,
+                            'w154pm': 4,
+                            'w54pm': 4,
+                            'w56bpm': 4,
+                            'w56apm': 4,
+                            'cx-vic': colorCw
+                        };
+
+                        var actualizacionSenalItin = {
+                            'cabinas/victoria/senales/s152b': 2,
+                            'cabinas/victoria/itinerario_152_vic': "FS154A"
+                        };
+
+                        db.ref('cabinas/victoria/enclavamientos/').update(enclavamientosUpdate)
+                            .then(() => db.ref('cabinas/victoria/vias/').update(circuitosUpdate))
+                            .then(() => db.ref().update(actualizacionSenalItin));
+                    });
+                };
+
+                if (necesitaMover) {
+                    db.ref('cabinas/victoria/cambios/').update(Object.assign({}, comandosAgujas, averiasActivadas)).then(() => {
+                        setTimeout(() => {
+                            var limpiarAv = {};
+                            Object.keys(averiasActivadas).forEach(av => limpiarAv[av] = 0);
+                            db.ref('cabinas/victoria/cambios/').update(limpiarAv).then(ejecutarEstablecimiento);
+                        }, 12000);
+                    });
+                } else {
+                    ejecutarEstablecimiento();
+                }
+            });
+        });
+        cerrarMenusSiemens();
+    }
+
+    // FS154B: desde s152b hasta s156a
+    function accionSiemensEstablecerRutaS152B_FS154B() {
+        db.ref('cabinas/victoria/trafico/CDV2').once('value').then(snapshot => {
+            if (snapshot.val() === 1 || snapshot.val() === true) {
+                alert("Acción denegada: Circulación Directa activa.");
+                return;
+            }
+
+            var cambiosRequeridos = { "W152": "1", "W15454": "1", "W15656a": "1" };
+
+            db.ref('cabinas/victoria/cambios/').once('value').then(cambiosSnap => {
+                var cambiosActuales = cambiosSnap.val() || {};
+                var necesitaMover = false;
+                var comandosAgujas = {}, averiasActivadas = {};
+
+                Object.keys(cambiosRequeridos).forEach(grupo => {
+                    comandosAgujas[grupo] = cambiosRequeridos[grupo];
+                    if (String(cambiosActuales[grupo] || "1") !== String(cambiosRequeridos[grupo])) {
+                        necesitaMover = true;
+                        var mapaAv = {
+                            "W152": "AW152",
+                            "W15454": "AW15454",
+                            "W15656a": "AW15656a"
+                        };
+                        if (mapaAv[grupo]) averiasActivadas[mapaAv[grupo]] = 1;
+                    }
+                });
+
+                var ejecutarEstablecimiento = () => {
+                    var enclavamientosUpdate = {
+                        "EW152": 1, "EW154": 1, "EW54": 1,
+                        "EW156": 1, "EW56a": 1,
+                        "ES152B": 1
+                    };
+
+                    var circuitosUpdate = {
+                        'w152pm': 4,
+                        'w154pm': 4,
+                        'w156pm': 4
+                    };
+
+                    var actualizacionSenalItin = {
+                        'cabinas/victoria/senales/s152b': 2,
+                        'cabinas/victoria/itinerario_152_vic': "FS154B"
+                    };
+
+                    db.ref('cabinas/victoria/enclavamientos/').update(enclavamientosUpdate)
+                        .then(() => db.ref('cabinas/victoria/vias/').update(circuitosUpdate))
+                        .then(() => db.ref().update(actualizacionSenalItin));
+                };
+
+                if (necesitaMover) {
+                    db.ref('cabinas/victoria/cambios/').update(Object.assign({}, comandosAgujas, averiasActivadas)).then(() => {
+                        setTimeout(() => {
+                            var limpiarAv = {};
+                            Object.keys(averiasActivadas).forEach(av => limpiarAv[av] = 0);
+                            db.ref('cabinas/victoria/cambios/').update(limpiarAv).then(ejecutarEstablecimiento);
+                        }, 12000);
+                    });
+                } else {
+                    ejecutarEstablecimiento();
+                }
+            });
+        });
+        cerrarMenusSiemens();
+    }
+
+// FS154A: desde s152c hasta sX-VIC
+
+
+
+    function accionSiemensEstablecerRutaS152C_FS154A() {
+        db.ref('cabinas/victoria/trafico/CDV2').once('value').then(snapshot => {
+            if (snapshot.val() === 1 || snapshot.val() === true) {
+                alert("Acción denegada: Circulación Directa activa.");
+                return;
+            }
+
+            var cambiosRequeridos = { "W152": "0", "W15454": "0", "W56b55": "1", "W15656a": "1" };
+
+            db.ref('cabinas/victoria/cambios/').once('value').then(cambiosSnap => {
+                var cambiosActuales = cambiosSnap.val() || {};
+                var necesitaMover = false;
+                var comandosAgujas = {}, averiasActivadas = {};
+
+                Object.keys(cambiosRequeridos).forEach(grupo => {
+                    comandosAgujas[grupo] = cambiosRequeridos[grupo];
+                    if (String(cambiosActuales[grupo] || "1") !== String(cambiosRequeridos[grupo])) {
+                        necesitaMover = true;
+                        var mapaAv = {
+                            "W152": "AW152",
+                            "W15454": "AW15454",
+                            "W56b55": "AW56b55",
+                            "W15656a": "AW15656a"
+                        };
+                        if (mapaAv[grupo]) averiasActivadas[mapaAv[grupo]] = 1;
+                    }
+                });
+
+                var ejecutarEstablecimiento = () => {
+                    db.ref('cabinas/victoria/vias/cx-vic').once('value').then(cwSnap => {
+                        var valorCwActual = Number(cwSnap.val());
+                        var cwLibre = (valorCwActual === 0 || valorCwActual === 2 || valorCwActual === 5);
+                        var colorCw = cwLibre ? 5 : 1;
+
+                        var enclavamientosUpdate = {
+                            "EW152": 1, "EW154": 1, "EW54": 1,
+                            "EW56b": 1, "EW55": 1, "EW156": 1, "EW56a": 1,
+                            "ES152B": 1
+                        };
+
+                        var circuitosUpdate = {
+                            'w152pm': 4,
+                            'w154pm': 4,
+                            'w54pm': 4,
+                            'w56bpm': 4,
+                            'w56apm': 4,
+                            'cx-vic': colorCw
+                        };
+
+                        var actualizacionSenalItin = {
+                            'cabinas/victoria/senales/s152c': 2,
+                            'cabinas/victoria/itinerario_152_vic': "FS154A"
+                        };
+
+                        db.ref('cabinas/victoria/enclavamientos/').update(enclavamientosUpdate)
+                            .then(() => db.ref('cabinas/victoria/vias/').update(circuitosUpdate))
+                            .then(() => db.ref().update(actualizacionSenalItin));
+                    });
+                };
+
+                if (necesitaMover) {
+                    db.ref('cabinas/victoria/cambios/').update(Object.assign({}, comandosAgujas, averiasActivadas)).then(() => {
+                        setTimeout(() => {
+                            var limpiarAv = {};
+                            Object.keys(averiasActivadas).forEach(av => limpiarAv[av] = 0);
+                            db.ref('cabinas/victoria/cambios/').update(limpiarAv).then(ejecutarEstablecimiento);
+                        }, 12000);
+                    });
+                } else {
+                    ejecutarEstablecimiento();
+                }
+            });
+        });
+        cerrarMenusSiemens();
+    }
+
+    // FS154B: desde s152c hasta s156a
+    function accionSiemensEstablecerRutaS152C_FS154B() {
+        db.ref('cabinas/victoria/trafico/CDV2').once('value').then(snapshot => {
+            if (snapshot.val() === 1 || snapshot.val() === true) {
+                alert("Acción denegada: Circulación Directa activa.");
+                return;
+            }
+
+            var cambiosRequeridos = { "W152": "0", "W15454": "1", "W15656a": "1" };
+
+            db.ref('cabinas/victoria/cambios/').once('value').then(cambiosSnap => {
+                var cambiosActuales = cambiosSnap.val() || {};
+                var necesitaMover = false;
+                var comandosAgujas = {}, averiasActivadas = {};
+
+                Object.keys(cambiosRequeridos).forEach(grupo => {
+                    comandosAgujas[grupo] = cambiosRequeridos[grupo];
+                    if (String(cambiosActuales[grupo] || "1") !== String(cambiosRequeridos[grupo])) {
+                        necesitaMover = true;
+                        var mapaAv = {
+                            "W152": "AW152",
+                            "W15454": "AW15454",
+                            "W15656a": "AW15656a"
+                        };
+                        if (mapaAv[grupo]) averiasActivadas[mapaAv[grupo]] = 1;
+                    }
+                });
+
+                var ejecutarEstablecimiento = () => {
+                    var enclavamientosUpdate = {
+                        "EW152": 1, "EW154": 1, "EW54": 1,
+                        "EW156": 1, "EW56a": 1,
+                        "ES152B": 1
+                    };
+
+                    var circuitosUpdate = {
+                        'w152pm': 4,
+                        'w154pm': 4,
+                        'w156pm': 4
+                    };
+
+                    var actualizacionSenalItin = {
+                        'cabinas/victoria/senales/s152c': 2,
+                        'cabinas/victoria/itinerario_152_vic': "FS154B"
+                    };
+
+                    db.ref('cabinas/victoria/enclavamientos/').update(enclavamientosUpdate)
+                        .then(() => db.ref('cabinas/victoria/vias/').update(circuitosUpdate))
+                        .then(() => db.ref().update(actualizacionSenalItin));
+                };
+
+                if (necesitaMover) {
+                    db.ref('cabinas/victoria/cambios/').update(Object.assign({}, comandosAgujas, averiasActivadas)).then(() => {
+                        setTimeout(() => {
+                            var limpiarAv = {};
+                            Object.keys(averiasActivadas).forEach(av => limpiarAv[av] = 0);
+                            db.ref('cabinas/victoria/cambios/').update(limpiarAv).then(ejecutarEstablecimiento);
+                        }, 12000);
+                    });
+                } else {
+                    ejecutarEstablecimiento();
+                }
+            });
+        });
+        cerrarMenusSiemens();
+    }
+
+
+
+
 
     function accionSiemensEstablecerRutaS141A_FS40a3() {
         db.ref('cabinas/victoria/trafico/CDV1').once('value').then(snapshot => {
