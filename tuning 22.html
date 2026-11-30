@@ -780,8 +780,8 @@
         "W147": { pm: 'w147pm', plus: 'w147plus', minus: 'w147minus' },
         "W140": { pm: 'w140pm', plus: 'w140plus', minus: 'w140minus' },
         "W145": { pm: 'w145pm', plus: 'w145plus', minus: 'w145minus' },
-        "W143": { pm: 'w143pm', plus: 'w143plus', minus: 'w143minus' },
         "W47": { pm: 'w47pm', plus: 'w47plus', minus: 'w47minus' },
+        "W143": { pm: 'w143pm', plus: 'w143plus', minus: 'w143minus' },
         "W44": { pm: 'w44pm', plus: 'w44plus', minus: 'w44minus' },
         "W49x": { pm: 'w49xpm', plus: 'w49xplus', minus: 'w49xminus' }
     };
@@ -805,6 +805,7 @@
     var curW147 = "1", curW140 = "1", curW145 = "1", curW47 = "1", curW143 = "1", curW44 = "1", curW49x = "1"; 
 
     var estadoCDV1 = 0, estadoCDV2 = 0;
+    var estadoActualCdvPorNombre = { CDV1: 0, CDV2: 0 };
     var cdvSeleccionado = null, senalSeleccionada = null, viaAsociadaSeleccionada = null, agujaSeleccionada = null;
     var estadoViasVictoria = {}, estadoSenalesVictoria = {}, estadoEnclavamientosVictoria = {};
 
@@ -921,7 +922,7 @@
         'sT-VIC': ["EW141", "EW43", "EW41", "EW40"],
         'sU-VIC': ["EW45a", "EW45"],
         'sV-VIC': ["EW50", "EW150", "EW51", "EW52"],
-        'sW-VIC': ["EW51", "EW52", "EW53", "EW154", "EW54", "EW56b", "EW55", "EW156", "EW56a", "EW151", "EW152"],
+        'sW-VIC': ["EW50","EW150","EW51", "EW52", "EW53", "EW154", "EW54", "EW56b", "EW55", "EW156", "EW56a", "EW151", "EW152"],
         'sY-VIC': ["EW40", "EW41"],
         'sZ-VIC': ["EW44", "EW49X", "EW46", "EW49"],
         's47a':   ["EW47", "EW143", "EW145", "EW147", "EW140", "EW142", "EW44", "EW49x", "EW46", "EW49"],        
@@ -945,7 +946,7 @@
         'sT-VIC': ['w141pm', 'w43pm', 'w41pm', 'w40pm', 'cy-vic'],
         'sU-VIC': ['w45apm', 'w45pm'],
         'sV-VIC': ['w52pm', 'w50pm', 'cv-vic'],
-        'sW-VIC': ['w56apm', 'w56bpm', 'w55pm', 'w53pm', 'cc-vic', 'w51pm', 'ca5-vic', 'w54pm', 'w154pm', 'cw-vic', 'w151pm', 'w152pm'],
+        'sW-VIC': ['w56apm', 'w56bpm', 'w55pm', 'w53pm', 'cc-vic','cv-vic', 'w51pm', 'ca5-vic', 'w54pm', 'w154pm', 'cw-vic', 'w151pm', 'w152pm'],
         'sY-VIC': ['w141pm', 'w43pm', 'w41pm', 'w40pm', 'cy-vic'],
         'sZ-VIC': ['w46pm', 'w44pm', 'cz-vic'],
         's47a':   ['w47pm', 'w143pm', 'w145pm', 'w147pm', 'w140pm', 'w142pm', 'ca3-vic', 'w49xpm', 'w49pm', 'cb-vic'],
@@ -1129,7 +1130,7 @@
             { ids: ["EW51", "EW52"], claves: ["EW51", "ew51", "EW52", "ew52", "W51", "W52"] },
             { ids: ["EW154", "EW54"], claves: ["EW154", "ew154", "EW54", "ew54", "W154", "W54"] },
             { ids: ["EW156", "EW56a"], claves: ["EW156", "ew156", "EW56a", "ew56a", "W156", "W56a"] },
-            { ids: ["EW50", "EW150"], claves: ["EW50", "ew50", "EW150", "ew150", "W50", "W150"] },
+            { ids: ["EW50", "EW150"], claves: ["EW50", "ew50", "EW150", "ew150", "W50", "W50", "W150"] },
             { ids: ["EW56b", "EW55"], claves: ["EW56b", "ew56b", "EW55", "ew55", "W56b", "W55"] },
             { ids: ["EW147", "EW140"], claves: ["EW147", "ew147", "EW140", "ew140", "W147", "W140"] },
             { ids: ["EW47", "EW143"], claves: ["EW47", "ew47", "EW143", "ew143", "W47", "W143"] },
@@ -1202,15 +1203,25 @@
         });
     }
 
+    function normalizarEstadoCD(valor) {
+        return (valor === true || valor === 1 || valor === "1") ? 1 : 0;
+    }
+
     function procesarDatosTrafico(datosTrafico, sufijoPanel) {
         if (!datosTrafico) return;
 
         var rawCdv1 = datosTrafico["CDV1"] !== undefined ? datosTrafico["CDV1"] : datosTrafico["cdv1"];
         var rawCdv2 = datosTrafico["CDV2"] !== undefined ? datosTrafico["CDV2"] : datosTrafico["cdv2"];
 
-        if (sufijoPanel === "T" || sufijoPanel === "VI") {
-            if (rawCdv1 !== undefined) estadoCDV1 = (rawCdv1 === true || rawCdv1 === 1 || rawCdv1 === "1") ? 1 : 0;
-            if (rawCdv2 !== undefined) estadoCDV2 = (rawCdv2 === true || rawCdv2 === 1 || rawCdv2 === "1") ? 1 : 0;
+        if (rawCdv1 !== undefined) {
+            var est1 = normalizarEstadoCD(rawCdv1);
+            estadoActualCdvPorNombre.CDV1 = est1;
+            if (sufijoPanel === "T" || sufijoPanel === "VI" || sufijoPanel === "BC") estadoCDV1 = est1;
+        }
+        if (rawCdv2 !== undefined) {
+            var est2 = normalizarEstadoCD(rawCdv2);
+            estadoActualCdvPorNombre.CDV2 = est2;
+            if (sufijoPanel === "T" || sufijoPanel === "VI" || sufijoPanel === "BC") estadoCDV2 = est2;
         }
 
         var mapeoLeds = {
@@ -1231,6 +1242,16 @@
                 }
             }
         });
+
+        var menuAbierto = document.getElementById('menuSiemensCD');
+        if (menuAbierto && menuAbierto.style.display !== 'none' && cdvSeleccionadoInfo) {
+            var nomActual = String(cdvSeleccionadoInfo.nombre || '').trim().toUpperCase();
+            if (nomActual === 'CDV1' && rawCdv1 !== undefined) {
+                actualizarVisibilidadOpcionesCD(menuAbierto, normalizarEstadoCD(rawCdv1) === 1);
+            } else if (nomActual === 'CDV2' && rawCdv2 !== undefined) {
+                actualizarVisibilidadOpcionesCD(menuAbierto, normalizarEstadoCD(rawCdv2) === 1);
+            }
+        }
     }
 
     function procesarBloqueSenales(dataSenales) {
@@ -1252,22 +1273,89 @@
 
     var cdvSeleccionadoInfo = null;
 
+    function obtenerBotonesMenuCD(menu) {
+        var botones = Array.from(menu.querySelectorAll('button, div.menu-siemens-item, a'));
+        var btnColocar = document.getElementById('btnColocarCD') || document.getElementById('btnCDColocar') || null;
+        var btnBorrar  = document.getElementById('btnBorrarCD')  || document.getElementById('btnCDBorrar')  || null;
+
+        botones.forEach(function(el) {
+            var attrClick = (el.getAttribute('onclick') || '').replace(/\s+/g, '');
+            var texto = (el.innerText || el.textContent || '').trim().toLowerCase();
+
+            if (!btnColocar && (attrClick.includes('enviarOrdenCD(1)') || attrClick.includes('enviarOrdenCD(true)') || texto.includes('colocar'))) {
+                btnColocar = el;
+            }
+            if (!btnBorrar && (attrClick.includes('enviarOrdenCD(0)') || attrClick.includes('enviarOrdenCD(false)') || texto.includes('borrar'))) {
+                btnBorrar = el;
+            }
+        });
+
+        return { btnColocar: btnColocar, btnBorrar: btnBorrar };
+    }
+
+    function actualizarVisibilidadOpcionesCD(menu, colocada) {
+        if (!menu) return;
+        var refs = obtenerBotonesMenuCD(menu);
+        if (refs.btnColocar) {
+            refs.btnColocar.style.display = colocada ? 'none' : '';
+        }
+        if (refs.btnBorrar) {
+            refs.btnBorrar.style.display = colocada ? '' : 'none';
+        }
+    }
+
     function abrirMenuCD(event, nombreCdv, x, y, cabina) {
         event.stopPropagation();
-        cdvSeleccionadoInfo = { nombre: nombreCdv, cabina: cabina };
+        var nombreNormalizado = String(nombreCdv || '').trim().toUpperCase();
+        var cabinaNormalizada = cabina || 'victoria';
+        cdvSeleccionadoInfo = { nombre: nombreNormalizado, cabina: cabinaNormalizada };
+
         var menu = document.getElementById('menuSiemensCD');
         if (!menu) return;
+
+        var header = document.getElementById('headerCDSiemens');
+        if (header) {
+            header.innerText = nombreNormalizado + " - CIRCULACIÓN DIRECTA";
+        }
+
+        var estadoLocal = (nombreNormalizado === 'CDV1')
+            ? estadoCDV1
+            : ((nombreNormalizado === 'CDV2') ? estadoCDV2 : (estadoActualCdvPorNombre[nombreNormalizado] || 0));
+
+        actualizarVisibilidadOpcionesCD(menu, normalizarEstadoCD(estadoLocal) === 1);
+
         menu.style.display = 'block';
         menu.style.left = (event.pageX + 5) + 'px';
         menu.style.top = (event.pageY + 5) + 'px';
-        document.getElementById('menuSiemensAguja').style.display = 'none';
-        document.getElementById('menuSiemensSenal').style.display = 'none';
+
+        var menuAguja = document.getElementById('menuSiemensAguja');
+        var menuSenal = document.getElementById('menuSiemensSenal');
+        if (menuAguja) menuAguja.style.display = 'none';
+        if (menuSenal) menuSenal.style.display = 'none';
+
+        var rutaDb = 'cabinas/' + cabinaNormalizada + '/trafico/' + nombreNormalizado;
+        db.ref(rutaDb).once('value').then(function(snap) {
+            if (!snap.exists() || !cdvSeleccionadoInfo || cdvSeleccionadoInfo.nombre !== nombreNormalizado) return;
+            var estaColocada = normalizarEstadoCD(snap.val()) === 1;
+            estadoActualCdvPorNombre[nombreNormalizado] = estaColocada ? 1 : 0;
+            if (nombreNormalizado === 'CDV1') estadoCDV1 = estaColocada ? 1 : 0;
+            if (nombreNormalizado === 'CDV2') estadoCDV2 = estaColocada ? 1 : 0;
+            actualizarVisibilidadOpcionesCD(menu, estaColocada);
+        });
     }
 
     function enviarOrdenCD(valorAccion) {
         if (!cdvSeleccionadoInfo) return;
-        var rutaDb = 'cabinas/' + cdvSeleccionadoInfo.cabina + '/trafico/' + cdvSeleccionadoInfo.nombre;
-        db.ref(rutaDb).set(valorAccion);
+        var nombreNormalizado = String(cdvSeleccionadoInfo.nombre || '').trim().toUpperCase();
+        var cabinaNormalizada = cdvSeleccionadoInfo.cabina || 'victoria';
+        var valNum = normalizarEstadoCD(valorAccion);
+        var rutaDb = 'cabinas/' + cabinaNormalizada + '/trafico/' + nombreNormalizado;
+
+        estadoActualCdvPorNombre[nombreNormalizado] = valNum;
+        if (nombreNormalizado === 'CDV1') estadoCDV1 = valNum;
+        if (nombreNormalizado === 'CDV2') estadoCDV2 = valNum;
+
+        db.ref(rutaDb).set(valNum);
         cerrarMenusSiemens();
     }
 
@@ -2241,7 +2329,7 @@
                     }
                 });
                 var ejecutarEstablecimiento = () => { 
-                    var enclav = { "EW50": 1, "EW150": 1, "EW51": 1, "EW52": 1, "EW154": 1, "EW54": 1, "EW56b": 1, "EW55": 1, "EW156": 1, "EW56a": 1, "ESWV": 1 };
+                    var enclav = { "EW154": 1, "EW54": 1, "EW56b": 1, "EW55": 1, "EW156": 1, "EW56a": 1, "ESWV": 1 };
                     var atual = { 
                         'cabinas/victoria/senales/sW-VIC': 1, 
                         'cabinas/victoria/itinerario_2w2_vic': "WV",
@@ -2249,8 +2337,8 @@
                     };
                     db.ref('cabinas/victoria/enclavamientos/').update(enclav)
                         .then(() => db.ref().update(atual))
-                        .then(() => db.ref('cabinas/victoria/vias/').update({ 'w56apm': 0, 'w56bpm': 0, 'w54pm': 0, 'cw-vic': 0, 'w51pm': 0 }));
-                };
+              .then(() => db.ref('cabinas/victoria/vias/').update({ 'w56apm': 0, 'w56bpm': 0, 'w54pm': 0, 'cw-vic': 0}));
+                 };
                 if (necesitaMover) {
                     db.ref('cabinas/victoria/cambios/').update(Object.assign({}, comandosAgujas, averiasActivadas)).then(() => {
                         setTimeout(() => {
@@ -3389,11 +3477,75 @@
 
     var estadosClicPanel = {};
 
+    function obtenerPosicionActualCambio(nombreCambioGrupo) {
+        const mapaEstadoActual = {
+            "W4041": curW40,
+            "W152": curW152,
+            "W43141": curW43,
+            "W4545a": curW45,
+            "W4649": curW46,
+            "W5152": curW51,
+            "W15454": curW154,
+            "W15656a": curW156,
+            "W50150": curW50,
+            "W56b55": curW56b,
+            "W151": curW151,
+            "W142": curW142,
+            "W53": curW53,
+            "W147140": curW147,
+            "W145": curW145,
+            "W47143": curW47,
+            "W4449x": curW44,
+            "W40": curW40,
+            "W41": curW41,
+            "W43": curW43,
+            "W141": curW141,
+            "W45": curW45,
+            "W45a": curW45a,
+            "W46": curW46,
+            "W49": curW49,
+            "W51": curW51,
+            "W52": curW52,
+            "W54": curW54,
+            "W154": curW154,
+            "W156": curW156,
+            "W56b": curW56b,
+            "W50": curW50,
+            "W150": curW150,
+            "W56a": curW56a,
+            "W55": curW55,
+            "W147": curW147,
+            "W140": curW140,
+            "W47": curW47,
+            "W143": curW143,
+            "W44": curW44,
+            "W49x": curW49x
+        };
+
+        var posActual = mapaEstadoActual[nombreCambioGrupo];
+        if (posActual === undefined || posActual === null || posActual === "") {
+            posActual = estadosClicPanel[nombreCambioGrupo];
+        }
+        if (posActual === undefined || posActual === null || posActual === "") {
+            posActual = "1";
+        }
+        return String(posActual).trim();
+    }
+
+    function calcularPosicionContraria(posActualStr) {
+        var norm = String(posActualStr || "1").trim();
+        if (norm === "1") return "2";
+        if (norm === "2" || norm === "0") return "1";
+        return "2";
+    }
+
     function probarYMoversCambio(nombreCambioGrupo, posicionForzada) {
         var rutaCambios = 'cabinas/victoria/cambios/';
-        if (!estadosClicPanel[nombreCambioGrupo]) estadosClicPanel[nombreCambioGrupo] = "1";
-        var nuevaPosicion = (estadosClicPanel[nombreCambioGrupo] === "1") ? "2" : "1";
-        if (posicionForzada) nuevaPosicion = posicionForzada;
+        var posActual = obtenerPosicionActualCambio(nombreCambioGrupo);
+        var nuevaPosicion = (posicionForzada !== undefined && posicionForzada !== null)
+            ? String(posicionForzada).trim()
+            : calcularPosicionContraria(posActual);
+
         estadosClicPanel[nombreCambioGrupo] = nuevaPosicion;
 
         var datosActualizar = {};
@@ -3587,23 +3739,23 @@
         if (dataVic.senales) procesarBloqueSenales(dataVic.senales); 
 
         if (dataVic.cambios) {
-            if (dataVic.cambios.W4041 !== undefined) { let v = dataVic.cambios.W4041.toString(); curW41 = v; curW40 = v; }
-            if (dataVic.cambios.W152 !== undefined) { let v = dataVic.cambios.W152.toString(); curW152 = v; }
-            if (dataVic.cambios.W43141 !== undefined) { let v = dataVic.cambios.W43141.toString(); curW43 = v; curW141 = v; }
-            if (dataVic.cambios.W4545a !== undefined) { let v = dataVic.cambios.W4545a.toString(); curW45 = v; curW45a = v; }
-            if (dataVic.cambios.W4649 !== undefined) { let v = dataVic.cambios.W4649.toString(); curW46 = v; curW49 = v; }
-            if (dataVic.cambios.W5152 !== undefined) { let v = dataVic.cambios.W5152.toString(); curW51 = v; curW52 = v; }
-            if (dataVic.cambios.W15454 !== undefined) { let v = dataVic.cambios.W15454.toString(); curW154 = v; curW54 = v; }
-            if (dataVic.cambios.W15656a !== undefined) { let v = dataVic.cambios.W15656a.toString(); curW156 = v; curW56a = v; }
-            if (dataVic.cambios.W50150 !== undefined) { let v = dataVic.cambios.W50150.toString(); curW50 = v; curW150 = v; }
-            if (dataVic.cambios.W56b55 !== undefined) { let v = dataVic.cambios.W56b55.toString(); curW56b = v; curW55 = v; }
-            if (dataVic.cambios.W151 !== undefined) { let v = dataVic.cambios.W151.toString(); curW151 = v; }
-            if (dataVic.cambios.W142 !== undefined) { let v = dataVic.cambios.W142.toString(); curW142 = v; }
-            if (dataVic.cambios.W53 !== undefined) { let v = dataVic.cambios.W53.toString(); curW53 = v; }
-            if (dataVic.cambios.W147140 !== undefined) { let v = dataVic.cambios.W147140.toString(); curW147 = v; curW140 = v; }
-            if (dataVic.cambios.W145 !== undefined) { let v = dataVic.cambios.W145.toString(); curW145 = v; }
-            if (dataVic.cambios.W47143 !== undefined) { let v = dataVic.cambios.W47143.toString(); curW47 = v; curW143 = v; }
-            if (dataVic.cambios.W4449x !== undefined) { let v = dataVic.cambios.W4449x.toString(); curW44 = v; curW49x = v; }
+            if (dataVic.cambios.W4041 !== undefined) { let v = dataVic.cambios.W4041.toString().trim(); curW41 = v; curW40 = v; estadosClicPanel["W4041"] = v; }
+            if (dataVic.cambios.W152 !== undefined) { let v = dataVic.cambios.W152.toString().trim(); curW152 = v; estadosClicPanel["W152"] = v; }
+            if (dataVic.cambios.W43141 !== undefined) { let v = dataVic.cambios.W43141.toString().trim(); curW43 = v; curW141 = v; estadosClicPanel["W43141"] = v; }
+            if (dataVic.cambios.W4545a !== undefined) { let v = dataVic.cambios.W4545a.toString().trim(); curW45 = v; curW45a = v; estadosClicPanel["W4545a"] = v; }
+            if (dataVic.cambios.W4649 !== undefined) { let v = dataVic.cambios.W4649.toString().trim(); curW46 = v; curW49 = v; estadosClicPanel["W4649"] = v; }
+            if (dataVic.cambios.W5152 !== undefined) { let v = dataVic.cambios.W5152.toString().trim(); curW51 = v; curW52 = v; estadosClicPanel["W5152"] = v; }
+            if (dataVic.cambios.W15454 !== undefined) { let v = dataVic.cambios.W15454.toString().trim(); curW154 = v; curW54 = v; estadosClicPanel["W15454"] = v; }
+            if (dataVic.cambios.W15656a !== undefined) { let v = dataVic.cambios.W15656a.toString().trim(); curW156 = v; curW56a = v; estadosClicPanel["W15656a"] = v; }
+            if (dataVic.cambios.W50150 !== undefined) { let v = dataVic.cambios.W50150.toString().trim(); curW50 = v; curW150 = v; estadosClicPanel["W50150"] = v; }
+            if (dataVic.cambios.W56b55 !== undefined) { let v = dataVic.cambios.W56b55.toString().trim(); curW56b = v; curW55 = v; estadosClicPanel["W56b55"] = v; }
+            if (dataVic.cambios.W151 !== undefined) { let v = dataVic.cambios.W151.toString().trim(); curW151 = v; estadosClicPanel["W151"] = v; }
+            if (dataVic.cambios.W142 !== undefined) { let v = dataVic.cambios.W142.toString().trim(); curW142 = v; estadosClicPanel["W142"] = v; }
+            if (dataVic.cambios.W53 !== undefined) { let v = dataVic.cambios.W53.toString().trim(); curW53 = v; estadosClicPanel["W53"] = v; }
+            if (dataVic.cambios.W147140 !== undefined) { let v = dataVic.cambios.W147140.toString().trim(); curW147 = v; curW140 = v; estadosClicPanel["W147140"] = v; }
+            if (dataVic.cambios.W145 !== undefined) { let v = dataVic.cambios.W145.toString().trim(); curW145 = v; estadosClicPanel["W145"] = v; }
+            if (dataVic.cambios.W47143 !== undefined) { let v = dataVic.cambios.W47143.toString().trim(); curW47 = v; curW143 = v; estadosClicPanel["W47143"] = v; }
+            if (dataVic.cambios.W4449x !== undefined) { let v = dataVic.cambios.W4449x.toString().trim(); curW44 = v; curW49x = v; estadosClicPanel["W4449x"] = v; }
 
             if (dataVic.cambios.AW4041 !== undefined) flagAveria_Vic4041 = parseInt(dataVic.cambios.AW4041);
             if (dataVic.cambios.AW152 !== undefined) flagAveria_Vic152 = parseInt(dataVic.cambios.AW152);
@@ -3762,4 +3914,4 @@
     }
 </script>
 </body>
-</html>                
+</html>
