@@ -908,9 +908,12 @@
             { idItin: 'FS45b2', texto: 'FS45b2 - h/ s40a', accion: accionSiemensEstablecerRutaS45B_FS45b2 }
         ],
         's141a': [
-            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a', accion: accionSiemensEstablecerRutaS141A_FS40a3 }
+            { idItin: 'FS40a3', texto: 'FS40a3 - h/ s40a',  accion: accionSiemensEstablecerRutaS141A_FS40a3 },
+            { idItin: 'FS141A', texto: 'FS141A - h/ s141c', accion: accionSiemensEstablecerRutaS141A_FS141A }
         ],
-        // En MAPA_RUTAS_MANIOBRAS:
+        's141c': [
+            { idItin: 'FS141A', texto: 'FS141A - h/ s141a', accion: accionSiemensEstablecerRutaS141C_FS141A }
+        ],
         's152b': [
            { idItin: 'FS154A', texto: 'FS154A - h/ sX-VIC', accion: accionSiemensEstablecerRutaS152B_FS154A },
            { idItin: 'FS154B', texto: 'FS154B - h/ s156a',  accion: accionSiemensEstablecerRutaS152B_FS154B }
@@ -990,6 +993,7 @@
         's45c':   ["EW40", "EW41", "EW43", "EW141", "EW45", "EW45a"],
         's45b':   ["EW40", "EW41", "EW43", "EW141", "EW45", "EW45a"],
         's141a':  ["EW40", "EW41", "EW43", "EW141", "EW45", "EW45a"],
+        's141c':  ["EW141", "EW43"],
         's44a':   ["EW44", "EW49x", "EW46", "EW49", "EW140", "EW145", "EW147", "EW142"],
         's152b':  ["EW152", "EW154", "EW54", "EW156", "EW56a", "EW55", "EW56b"], 
         's152c':  ["EW152", "EW154", "EW54", "EW156", "EW56a", "EW55", "EW56b"],
@@ -1023,6 +1027,7 @@
         's45c':   ['w40pm', 'w41pm', 'w43pm', 'w141pm', 'w45pm', 'w45apm', 'cy-vic'],
         's45b':   ['w40pm', 'w41pm', 'w43pm', 'w141pm', 'w45pm', 'w45apm', 'ca1-vic', 'cy-vic'],
         's141a':  ['w40pm', 'w41pm', 'w43pm', 'w141pm', 'cy-vic'],
+        's141c': ['w141pm'],
         's53b': ['w53pm', 'w55pm', 'w56bpm', 'w56apm', 'w156pm', 'cd-vic', 'cx-vic'],
         's152b':  ['w152pm', 'w154pm', 'w54pm', 'w156pm', 'w56apm','w56bpm','w55pm','cx-vic'],
         's152c':  ['w152pm', 'w154pm', 'w54pm', 'w156pm', 'w56apm','w56bpm','w55pm','cx-vic'],
@@ -2511,6 +2516,141 @@
                         var actualizacionSenalItin = {
                             'cabinas/victoria/senales/s156a': 2,
                             'cabinas/victoria/itinerario_156_vic': "FS55C"
+                        };
+
+                        db.ref('cabinas/victoria/enclavamientos/').update(enclavamientosUpdate)
+                            .then(() => db.ref('cabinas/victoria/vias/').update(circuitosUpdate))
+                            .then(() => db.ref().update(actualizacionSenalItin));
+                    });
+                };
+
+                if (necesitaMover) {
+                    db.ref('cabinas/victoria/cambios/').update(Object.assign({}, comandosAgujas, averiasActivadas)).then(() => {
+                        setTimeout(() => {
+                            var limpiarAv = {};
+                            Object.keys(averiasActivadas).forEach(av => limpiarAv[av] = 0);
+                            db.ref('cabinas/victoria/cambios/').update(limpiarAv).then(ejecutarEstablecimiento);
+                        }, 12000);
+                    });
+                } else {
+                    ejecutarEstablecimiento();
+                }
+            });
+        });
+        cerrarMenusSiemens();
+    }
+
+// s141c -> s141a (FS141A)
+    function accionSiemensEstablecerRutaS141C_FS141A() {
+        db.ref('cabinas/victoria/trafico/CDV2').once('value').then(snapshot => {
+            if (snapshot.val() === 1 || snapshot.val() === true) {
+                alert("Acción denegada: Circulación Directa activa.");
+                return;
+            }
+
+            var cambiosRequeridos = { "W43141": "1" };
+
+            db.ref('cabinas/victoria/cambios/').once('value').then(cambiosSnap => {
+                var cambiosActuales = cambiosSnap.val() || {};
+                var necesitaMover = false;
+                var comandosAgujas = {}, averiasActivadas = {};
+
+                Object.keys(cambiosRequeridos).forEach(grupo => {
+                    comandosAgujas[grupo] = cambiosRequeridos[grupo];
+                    if (String(cambiosActuales[grupo] || "1") !== String(cambiosRequeridos[grupo])) {
+                        necesitaMover = true;
+                        var mapaAv = {
+                            "W43141": "AW43141"
+                        };
+                        if (mapaAv[grupo]) averiasActivadas[mapaAv[grupo]] = 1;
+                    }
+                });
+
+                var ejecutarEstablecimiento = () => {
+                    db.ref('cabinas/victoria/vias/cw-vic').once('value').then(cwSnap => {
+                        var valorCwActual = Number(cwSnap.val());
+                        var cwLibre = (valorCwActual === 0 || valorCwActual === 2 || valorCwActual === 5);
+                        var colorCw = cwLibre ? 5 : 1;
+
+                        var enclavamientosUpdate = {
+                            "EW141": 1, "EW43": 1,
+                        };
+
+                        var circuitosUpdate = {
+                        'w141pm': 4,
+                        };
+
+                        var actualizacionSenalItin = {
+                            'cabinas/victoria/senales/s141c': 2,
+                            'cabinas/victoria/itinerario_141_vic': "FS141A"
+                        };
+
+                        db.ref('cabinas/victoria/enclavamientos/').update(enclavamientosUpdate)
+                            .then(() => db.ref('cabinas/victoria/vias/').update(circuitosUpdate))
+                            .then(() => db.ref().update(actualizacionSenalItin));
+                    });
+                };
+
+                if (necesitaMover) {
+                    db.ref('cabinas/victoria/cambios/').update(Object.assign({}, comandosAgujas, averiasActivadas)).then(() => {
+                        setTimeout(() => {
+                            var limpiarAv = {};
+                            Object.keys(averiasActivadas).forEach(av => limpiarAv[av] = 0);
+                            db.ref('cabinas/victoria/cambios/').update(limpiarAv).then(ejecutarEstablecimiento);
+                        }, 12000);
+                    });
+                } else {
+                    ejecutarEstablecimiento();
+                }
+            });
+        });
+        cerrarMenusSiemens();
+    }
+
+// s141a -> s141c (FS141A)
+    function accionSiemensEstablecerRutaS141A_FS141A() {
+        db.ref('cabinas/victoria/trafico/CDV2').once('value').then(snapshot => {
+            if (snapshot.val() === 1 || snapshot.val() === true) {
+                alert("Acción denegada: Circulación Directa activa.");
+                return;
+            }
+
+            var cambiosRequeridos = { "W43141": "1" };
+
+            db.ref('cabinas/victoria/cambios/').once('value').then(cambiosSnap => {
+                var cambiosActuales = cambiosSnap.val() || {};
+                var necesitaMover = false;
+                var comandosAgujas = {}, averiasActivadas = {};
+
+                Object.keys(cambiosRequeridos).forEach(grupo => {
+                    comandosAgujas[grupo] = cambiosRequeridos[grupo];
+                    if (String(cambiosActuales[grupo] || "1") !== String(cambiosRequeridos[grupo])) {
+                        necesitaMover = true;
+                        var mapaAv = {
+                            "W43141": "AW43141"
+                        };
+                        if (mapaAv[grupo]) averiasActivadas[mapaAv[grupo]] = 1;
+                    }
+                });
+
+                var ejecutarEstablecimiento = () => {
+                    db.ref('cabinas/victoria/vias/ca4-vic').once('value').then(ca4Snap => {
+                        var valorCa4Actual = Number(ca4Snap.val());
+                        var ca4Libre = (valorCa4Actual === 0 || valorCa4Actual === 2 || valorCa4Actual === 5);
+                        var colorCa4 = ca4Libre ? 5 : 1;
+
+                        var enclavamientosUpdate = {
+                            "EW141": 1, "EW43": 1,
+                        };
+
+                        var circuitosUpdate = {
+                            'w141pm': 4,
+                                                   
+                        };
+
+                        var actualizacionSenalItin = {
+                            'cabinas/victoria/senales/s141a': 2,
+                            'cabinas/victoria/itinerario_141_vic': "FS141A"
                         };
 
                         db.ref('cabinas/victoria/enclavamientos/').update(enclavamientosUpdate)
