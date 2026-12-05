@@ -981,7 +981,7 @@
         'sT-VIC': ["EW141", "EW43", "EW41", "EW40"],
         'sU-VIC': ["EW45a", "EW45"],
         'sV-VIC': ["EW50", "EW150", "EW51", "EW52"],
-        'sW-VIC': ["EW50","EW150","EW51", "EW52", "EW53", "EW154", "EW54", "EW56b", "EW55", "EW156", "EW56a", "EW151", "EW152"],
+        'sW-VIC': ["EW51", "EW52", "EW53", "EW154", "EW54", "EW56b", "EW55", "EW156", "EW56a", "EW151", "EW152"],
         'sY-VIC': ["EW40", "EW41"],
         'sZ-VIC': ["EW44", "EW49X", "EW46", "EW49"],
         's47a':   ["EW47", "EW143", "EW145", "EW147", "EW140", "EW142", "EW44", "EW49x", "EW46", "EW49"],        
@@ -1718,6 +1718,23 @@
             db.ref('cabinas/victoria/enclavamientos/').update(borradoEnclavamientos),
             db.ref('cabinas/victoria/vias/').update(actualizacionCircuitos)
         ]);
+
+db.ref('cabinas/trafico_beccar').on('value', function(snapshot) {
+        var datosBc = snapshot.val() || {};
+        
+        var rf = datosBc.RF !== undefined ? datosBc.RF : (datosBc.rf || 0);
+        var ru = datosBc.RU !== undefined ? datosBc.RU : (datosBc.ru || 0);
+
+        var ledRfBc = document.getElementById("led-RF_BC");
+        var ledRuBc = document.getElementById("led-RU_BC");
+
+        if (ledRfBc) {
+            ledRfBc.className = (rf === 1 || rf === "1" || rf === true) ? "led-10mm l-on-b" : "led-10mm";
+        }
+        if (ledRuBc) {
+            ledRuBc.className = (ru === 1 || ru === "1" || ru === true) ? "led-10mm l-on-b" : "led-10mm";
+        }
+    });
 
         cerrarMenusSiemens();
     }
@@ -5329,7 +5346,7 @@
         var datosTraficoVic = dataVic.trafico || dataVic;
         procesarDatosTrafico(datosTraficoVic, "T");
         procesarDatosTrafico(datosTraficoVic, "VI");
-        procesarDatosTrafico(datosTraficoVic, "BC");
+        
 
         procesarEnclavamientosCambios(dataVic.enclavamientos || dataVic);
 
@@ -5447,6 +5464,33 @@
             </svg>
         `;
     }
+function actualizarLedBeccar(idLed, valor) {
+        var ledEl = document.getElementById(idLed);
+        if (!ledEl) return;
+        if (valor === 1 || valor === "1" || valor === true) {
+            ledEl.className = "led-10mm l-on-b";
+        } else {
+            ledEl.className = "led-10mm";
+        }
+    }
+
+    function procesarTraficoBeccar(datosBc) {
+        if (!datosBc) {
+            actualizarLedBeccar("led-RF_BC", 0);
+            actualizarLedBeccar("led-RU_BC", 0);
+            return;
+        }
+
+        var valRf = datosBc["RF"] !== undefined ? datosBc["RF"] : datosBc["rf"];
+        var valRu = datosBc["RU"] !== undefined ? datosBc["RU"] : datosBc["ru"];
+
+        if (valRf !== undefined) actualizarLedBeccar("led-RF_BC", valRf);
+        if (valRu !== undefined) actualizarLedBeccar("led-RU_BC", valRu);
+    }
+
+    db.ref('cabinas/trafico_beccar').on('value', function(snapshot) {
+        procesarTraficoBeccar(snapshot.val());
+    });
 
     function anclarNombres() {
         document.querySelectorAll('.via').forEach(via => {
